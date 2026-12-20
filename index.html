@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Szachy – lokalny Stockfish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>if(location.protocol==='file:')document.write('<p style="padding:2rem;font:16px system-ui;color:#e8e4da">Ta strona wymaga lokalnego serwera (przeglądarki blokują WASM z file://). Uruchom <b>start.bat</b> (Windows) lub <b>start.sh</b> (macOS/Linux) – szczegóły w README.md.</p>')</script>
+<main class="app">
+  <section class="stage">
+    <div id="board" class="board" aria-label="Szachownica"></div>
+    <div id="promo" class="promo" hidden></div>
+  </section>
+  <aside class="panel">
+    <header>
+      <h1>Szachy</h1>
+      <p id="engine" class="muted">Silnik: ładowanie…</p>
+    </header>
+    <p id="status" class="status" role="status"></p>
+    <div class="row">
+      <span class="lbl">Grasz</span>
+      <div class="seg" id="side"><button data-side="w" class="on">Białymi</button><button data-side="b">Czarnymi</button></div>
+    </div>
+    <div class="quality">
+      <div class="row"><label for="q" class="lbl">Jakość ruchów</label><output id="qname"></output></div>
+      <input id="q" type="range" min="0" max="3" step="1" value="2">
+      <div class="ticks" id="ticks"><button data-i="0">Mocny</button><button data-i="1">Dobry</button><button data-i="2">Naturalny</button><button data-i="3">Niedoskonały</button></div>
+      <p id="qdesc" class="muted"></p>
+    </div>
+    <button id="suggest" class="primary" disabled>Zaproponuj ruch</button>
+    <p id="note" class="muted"></p>
+    <ol id="cands" class="cands"></ol>
+    <div class="moves" id="moves"></div>
+    <div class="row actions"><button id="undo">Cofnij ruch</button><button id="reset">Nowa partia</button></div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
